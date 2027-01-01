@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR #2027: Happy New Year 2027! | dhiraj/happy-new-year-2027</title>
+
+  <!-- WhatsApp / Open Graph Link Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GitHub PR • happy-new-year-2027" />
+  <meta property="og:title" content="Happy New Year 2027! 🎉 — Merge PR #2027" />
+  <meta property="og:description" content="dhiraj/happy-new-year-2027 • 0 conflicts, 365 days passed. Tap to merge your 2027 upgrade!" />
+  <meta property="og:url" content="https://<your-github-username>.github.io/happy-new-year-2027/" />
+  <meta property="og:image" content="https://<your-github-username>.github.io/happy-new-year-2027/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#0d1117" />
+
+  <style>
+    :root {
+      --bg: #0d1117;
+      --topbar: #010409;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --blue: #58a6ff;
+      --green: #238636;
+      --green-bright: #3fb950;
+      --purple: #8957e5;
+      --red-bg: rgba(248, 81, 73, 0.14);
+      --green-bg: rgba(46, 160, 67, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 10;
+    }
+
+    .repo-bar {
+      padding: 10px 18px;
+      background: var(--topbar);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .repo-bar .owner {
+      color: var(--blue);
+    }
+
+    .repo-bar .repo-name {
+      color: var(--text);
+    }
+
+    .repo-bar .pr-tag {
+      margin-left: auto;
+      color: #7ee787;
+    }
+
+    .header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .title span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: #fff;
+      background: var(--green);
+      transition: background 0.35s ease;
+    }
+
+    .badge.merged {
+      background: var(--purple);
+    }
+
+    .branch {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--blue);
+      background: rgba(56, 139, 253, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .diff {
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diff-line {
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+
+    .diff-del {
+      background: var(--red-bg);
+      color: #ffa198;
+    }
+
+    .diff-add {
+      background: var(--green-bg);
+      color: #7ee787;
+    }
+
+    .checks {
+      padding: 12px 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checks strong {
+      color: var(--green-bright);
+    }
+
+    .action-area {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .btn-merge {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-merge:active {
+      transform: scale(0.97);
+    }
+
+    .wish-reveal {
+      display: none;
+      text-align: center;
+      padding: 22px 18px 24px;
+      animation: popIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .wish-reveal.show {
+      display: block;
+    }
+
+    .wish-reveal h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffd700, #ff8a00, #7ee787);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wish-reveal p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .from-tag {
+      margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+
+  <main class="card">
+    <div class="repo-bar">
+      <span>📦</span>
+      <span class="owner">dhiraj</span>
+      <span>/</span>
+      <strong class="repo-name">happy-new-year-2027</strong>
+      <span class="pr-tag">PR #2027</span>
+    </div>
+
+    <header class="header">
+      <h1 class="title">Release v2027.0.0 — New Year Upgrade <span>#2027</span></h1>
+      <div class="meta">
+        <span id="statusBadge" class="badge">● Open</span>
+        <span>wants to merge</span>
+        <span class="branch">2027-upgrade</span>
+        <span>into</span>
+        <span class="branch">life-main</span>
+      </div>
+    </header>
+
+    <section class="diff">
+      <div class="diff-line diff-del">- 2026_bugs, stress, &amp; delays</div>
+      <div class="diff-line diff-del">- broken_sleep_schedule.log</div>
+      <div class="diff-line diff-add">+ health: "100% stable"</div>
+      <div class="diff-line diff-add">+ peace_and_joy: Infinity</div>
+      <div class="diff-line diff-add">+ success: "auto-deployed"</div>
+    </section>
+
+    <div class="checks">
+      <span>QA Checks: <strong>365 passed, 0 failed</strong></span>
+      <span>Conflicts: <strong>None</strong></span>
+    </div>
+
+    <div id="actionArea" class="action-area">
+      <button id="mergeBtn" class="btn-merge" onclick="mergeYear()">
+        Merge Pull Request (Tap to Unlock 2027)
+      </button>
+    </div>
+
+    <section id="wishReveal" class="wish-reveal">
+      <h2>Happy New Year 2027!</h2>
+      <p>
+        May your days compile with <strong>zero errors</strong>,
+        your weekends stay uninterrupted, and every goal you ship this year succeed in production.
+      </p>
+      <div class="from-tag">commit merged by Dhiraj • 01-01-2027</div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - 1.5;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.016 + 0.012;
+        this.gravity = 0.08;
+        this.size = Math.random() * 3 + 2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function burst(x, y) {
+      const colors = ["#3fb950", "#8957e5", "#ffd700", "#58a6ff", "#ff7b72", "#ffffff"];
+      for (let i = 0; i < 45; i++) {
+        particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.alpha > 0);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    function mergeYear() {
+      if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = "✓ Merged";
+      badge.classList.add("merged");
+
+      document.getElementById("actionArea").style.display = "none";
+      document.getElementById("wishReveal").classList.add("show");
+
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      burst(cx, cy - 40);
+      setTimeout(() => burst(cx - 80, cy - 100), 220);
+      setTimeout(() => burst(cx + 80, cy - 100), 420);
+      setTimeout(() => burst(cx, cy - 140), 700);
+    }
+  </script>
+</body>
+</html>
